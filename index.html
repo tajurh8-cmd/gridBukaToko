@@ -64,10 +64,10 @@ footer{text-align:center;color:#667085;font-size:11px;padding:4px 16px 22px}
  <div class="photo-grid">
   <div class="left-slot"><div class="slot" id="slot0"></div><div class="slot-actions"><button data-pick="0">Ambil / Pilih Foto</button><button class="secondary" data-remove="0">Hapus</button></div></div>
   <div class="right-stack">
-   <div><div class="slot" id="slot1"></div><div class="slot-actions"><button data-pick="1">Absen 1</button><button class="secondary" data-remove="1">Hapus</button></div></div>
-   <div><div class="slot" id="slot2"></div><div class="slot-actions"><button data-pick="2">Absen 2</button><button class="secondary" data-remove="2">Hapus</button></div></div>
-   <div><div class="slot" id="slot3"></div><div class="slot-actions"><button data-pick="3">POS Kasir 1</button><button class="secondary" data-remove="3">Hapus</button></div></div>
-   <div><div class="slot" id="slot4"></div><div class="slot-actions"><button data-pick="4">POS Kasir 2</button><button class="secondary" data-remove="4">Hapus</button></div></div>
+   <div><div class="slot" id="slot1"></div><div class="slot-actions"><button data-pick="1">Ambil / Pilih Foto</button><button class="secondary" data-remove="1">Hapus</button></div></div>
+   <div><div class="slot" id="slot2"></div><div class="slot-actions"><button data-pick="2">Ambil / Pilih Foto</button><button class="secondary" data-remove="2">Hapus</button></div></div>
+   <div><div class="slot" id="slot3"></div><div class="slot-actions"><button data-pick="3">Ambil / Pilih Foto</button><button class="secondary" data-remove="3">Hapus</button></div></div>
+   <div><div class="slot" id="slot4"></div><div class="slot-actions"><button data-pick="4">Ambil / Pilih Foto</button><button class="secondary" data-remove="4">Hapus</button></div></div>
   </div>
  </div>
  <p class="hint">Foto besar di kiri untuk Tampak Depan Toko. Empat foto di kanan untuk Absen 1, Absen 2, POS Kasir 1, dan POS Kasir 2. Foto diproses di perangkat dan tidak diunggah ke server.</p>
@@ -109,7 +109,7 @@ function pick(i){
  input.onchange=()=>{const f=input.files&&input.files[0];if(!f)return;const url=URL.createObjectURL(f);const img=new Image();img.onload=()=>{if(photos[i])URL.revokeObjectURL(photos[i].url);photos[i]={url,img};render()};img.src=url};
  input.click();
 }
-document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>pick(Number(b.dataset.pick))));
+document.addEventListener('click',event=>{const b=event.target.closest('[data-pick]');if(b){event.preventDefault();pick(Number(b.dataset.pick));}});
 document.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.remove);if(photos[i])URL.revokeObjectURL(photos[i].url);photos[i]=null;render()}));
 function cropDraw(ctx,img,x,y,w,h){
  const s=Math.max(w/img.width,h/img.height),sw=w/s,sh=h/s,sx=(img.width-sw)/2,sy=(img.height-sh)/2;
