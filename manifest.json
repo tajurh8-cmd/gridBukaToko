@@ -1,0 +1,11 @@
+{
+  "name": "Grid Photo Buka Toko",
+  "short_name": "Buka Toko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3f4f6",
+  "theme_color": "#c8102e",
+  "description": "Dokumentasi foto pembukaan toko dengan lima foto"
+}
