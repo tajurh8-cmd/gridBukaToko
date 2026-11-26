@@ -46,6 +46,13 @@ footer{text-align:center;color:#667085;font-size:11px;padding:4px 16px 22px}
  .tag{left:5px;bottom:5px;padding:6px 7px;font-size:10px}
  .slot-actions{padding:5px;gap:4px}.slot-actions button{font-size:11px;padding:7px 3px}
 }
+
+.camera-btn{display:flex!important;align-items:center;justify-content:center;min-width:48px;min-height:42px;padding:8px!important;background:#c8102e;color:#fff;border:0;border-radius:9px;cursor:pointer;touch-action:manipulation}
+.camera-btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.slot-actions{display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:6px;background:#fff}
+.slot-actions button{flex:0 0 auto}
+.slot-actions .secondary{min-width:72px}
+
 </style>
 </head>
 <body>
@@ -62,15 +69,14 @@ footer{text-align:center;color:#667085;font-size:11px;padding:4px 16px 22px}
 </section>
 <section class="panel">
  <div class="photo-grid">
-  <div class="left-slot"><div class="slot" id="slot0"></div><div class="slot-actions"><button data-pick="0">Ambil / Pilih Foto</button><button class="secondary" data-remove="0">Hapus</button></div></div>
+  <div class="left-slot"><div class="slot" id="slot0"></div><div class="slot-actions"><button class="camera-btn" data-pick="0" aria-label="Ambil atau pilih foto" title="Ambil atau pilih foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="secondary" data-remove="0">Hapus</button></div></div>
   <div class="right-stack">
-   <div><div class="slot" id="slot1"></div><div class="slot-actions"><button data-pick="1">Ambil / Pilih Foto</button><button class="secondary" data-remove="1">Hapus</button></div></div>
-   <div><div class="slot" id="slot2"></div><div class="slot-actions"><button data-pick="2">Ambil / Pilih Foto</button><button class="secondary" data-remove="2">Hapus</button></div></div>
-   <div><div class="slot" id="slot3"></div><div class="slot-actions"><button data-pick="3">Ambil / Pilih Foto</button><button class="secondary" data-remove="3">Hapus</button></div></div>
-   <div><div class="slot" id="slot4"></div><div class="slot-actions"><button data-pick="4">Ambil / Pilih Foto</button><button class="secondary" data-remove="4">Hapus</button></div></div>
+   <div><div class="slot" id="slot1"></div><div class="slot-actions"><button class="camera-btn" data-pick="1" aria-label="Ambil atau pilih foto" title="Ambil atau pilih foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="secondary" data-remove="1">Hapus</button></div></div>
+   <div><div class="slot" id="slot2"></div><div class="slot-actions"><button class="camera-btn" data-pick="2" aria-label="Ambil atau pilih foto" title="Ambil atau pilih foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="secondary" data-remove="2">Hapus</button></div></div>
+   <div><div class="slot" id="slot3"></div><div class="slot-actions"><button class="camera-btn" data-pick="3" aria-label="Ambil atau pilih foto" title="Ambil atau pilih foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="secondary" data-remove="3">Hapus</button></div></div>
+   <div><div class="slot" id="slot4"></div><div class="slot-actions"><button class="camera-btn" data-pick="4" aria-label="Ambil atau pilih foto" title="Ambil atau pilih foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="secondary" data-remove="4">Hapus</button></div></div>
   </div>
  </div>
- <p class="hint">Foto besar di kiri untuk Tampak Depan Toko. Empat foto di kanan untuk Absen 1, Absen 2, POS Kasir 1, dan POS Kasir 2. Foto diproses di perangkat dan tidak diunggah ke server.</p>
 </section>
 <section class="panel">
  <div class="toolbar">
@@ -109,7 +115,7 @@ function pick(i){
  input.onchange=()=>{const f=input.files&&input.files[0];if(!f)return;const url=URL.createObjectURL(f);const img=new Image();img.onload=()=>{if(photos[i])URL.revokeObjectURL(photos[i].url);photos[i]={url,img};render()};img.src=url};
  input.click();
 }
-document.addEventListener('click',event=>{const b=event.target.closest('[data-pick]');if(b){event.preventDefault();pick(Number(b.dataset.pick));}});
+document.addEventListener('click',event=>{const b=event.target.closest('button[data-pick]');if(b){event.preventDefault();event.stopPropagation();pick(Number(b.dataset.pick));}});
 document.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.remove);if(photos[i])URL.revokeObjectURL(photos[i].url);photos[i]=null;render()}));
 function cropDraw(ctx,img,x,y,w,h){
  const s=Math.max(w/img.width,h/img.height),sw=w/s,sh=h/s,sx=(img.width-sw)/2,sy=(img.height-sh)/2;
