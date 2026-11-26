@@ -4,151 +4,198 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#c8102e">
-<meta name="description" content="Aplikasi dokumentasi Grid Photo Buka Toko">
-<link rel="manifest" href="manifest.json">
+<meta name="description" content="Dokumentasi foto buka toko">
+<link rel="manifest" href="./manifest.json">
 <title>Grid Photo Buka Toko</title>
 <style>
-:root{--red:#c8102e;--yellow:#ffdf00;--ink:#202124;--muted:#667085;--bg:#f3f4f6}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header{background:var(--red);color:#fff;padding:18px 16px 17px;border-bottom:6px solid var(--yellow)}
-header h1{margin:0;font-size:21px;font-weight:850;letter-spacing:.3px}header p{margin:4px 0 0;font-size:12px;opacity:.9}
-main{max-width:850px;margin:auto;padding:14px}
-.panel{background:#fff;border-radius:15px;padding:14px;margin-bottom:13px;box-shadow:0 2px 12px #10182812}
-.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-label{display:block;font-size:12px;font-weight:750;margin:0 0 5px}
-input{width:100%;padding:11px;border:1px solid #d0d5dd;border-radius:9px;font:inherit;background:#fff;color:#222}
-.field.full{grid-column:1/-1}
-.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:9px 0 0}
-.photo-grid{display:grid;grid-template-columns:1.2fr .9fr;gap:9px;align-items:stretch}
-.left-slot{grid-row:1/5}
-.right-stack{display:grid;grid-template-rows:repeat(4,1fr);gap:9px}
-.slot{position:relative;border:3px solid var(--red);border-radius:10px;overflow:hidden;background:#f0f1f3;min-height:115px}
-.left-slot .slot{height:100%;min-height:500px}
-.photo{width:100%;height:100%;min-height:inherit;object-fit:cover;display:block}
-.placeholder{height:100%;min-height:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#6b7280;text-align:center;padding:12px}
-.placeholder .cam{font-size:36px;line-height:1}
+:root{--red:#c8102e;--yellow:#ffdf00;--ink:#202124;--muted:#667085;--bg:#f3f4f6;--line:#e5e7eb}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--bg)}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{background:var(--red);color:#fff;padding:17px 16px 15px;border-bottom:5px solid var(--yellow)}
+header h1{font-size:clamp(18px,4.8vw,24px);line-height:1.2;font-weight:850;margin:0}
+header p{font-size:12px;margin:5px 0 0;opacity:.9}
+main{width:min(100%,900px);margin:0 auto;padding:12px}
+.panel{background:#fff;border-radius:16px;padding:13px;margin:0 0 12px;box-shadow:0 2px 12px #1018280d}
+.identity{border-left:5px solid var(--red);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.identity-title{font-size:15px;font-weight:850;color:var(--red)}
+.identity-store{font-size:14px;font-weight:750;margin-top:2px}
+.identity-time{font-size:12px;color:var(--muted);text-align:right}
+.progress-row{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin:0 1px 7px}
+.progress{height:7px;border-radius:20px;background:#eceff2;overflow:hidden}
+.bar{height:100%;width:0;background:var(--red);transition:width .2s}
+.photo-grid{display:grid;grid-template-columns:1.2fr .88fr;gap:10px;align-items:stretch}
+.left-slot{min-width:0}
+.right-stack{display:grid;grid-template-rows:repeat(4,minmax(0,1fr));gap:10px;min-width:0}
+.photo-card{min-width:0}
+.slot{position:relative;overflow:hidden;background:#f0f1f3;border:2px solid var(--red);border-radius:11px;aspect-ratio:4/3}
+.left-slot .slot{height:100%;min-height:520px;aspect-ratio:auto}
+.photo{display:block;width:100%;height:100%;object-fit:cover}
+.placeholder{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#667085;text-align:center;padding:10px}
+.placeholder .plus{font-size:32px;line-height:1;font-weight:300}
 .placeholder b{font-size:13px;color:#333}
-.tag{position:absolute;left:8px;bottom:8px;background:var(--red);color:#fff;padding:8px 12px;border-radius:8px;font-weight:800;font-size:12px;box-shadow:0 2px 5px #0003;max-width:calc(100% - 16px)}
-.slot-actions{display:flex;gap:6px;padding:7px;background:#fff}
-.slot-actions button{flex:1;padding:8px 6px;font-size:12px}
-button{border:0;border-radius:9px;padding:11px 12px;background:var(--red);color:#fff;font-weight:750;font:inherit;cursor:pointer}
-button.secondary{background:#f2f4f7;color:#344054;border:1px solid #eaecf0}
-button:disabled{opacity:.45;cursor:not-allowed}
-.progress{height:7px;background:#eaecf0;border-radius:20px;overflow:hidden;margin:10px 0 4px}.bar{height:100%;width:0;background:var(--red)}
+.tag{position:absolute;left:7px;bottom:7px;background:var(--red);color:#fff;padding:6px 9px;border-radius:7px;font-size:11px;font-weight:800;max-width:calc(100% - 14px);box-shadow:0 2px 5px #0003;pointer-events:none}
+.slot-actions{display:flex;align-items:center;gap:7px;padding:6px 0 0}
+button{border:0;border-radius:10px;min-height:44px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;touch-action:manipulation}
+.camera-btn{width:48px;min-width:48px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--red);color:#fff;padding:8px}
+.camera-btn svg,.icon-btn svg{width:23px;height:23px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.delete-btn{min-width:76px;background:#f2f4f7;color:#475467;border:1px solid var(--line);font-size:13px}
+button:disabled{opacity:.4;cursor:not-allowed}
 .toolbar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-#preview{display:none;width:100%;height:auto;border:1px solid #eaecf0;border-radius:9px;margin-top:12px}
+.primary{background:var(--red);color:#fff}
+.secondary{background:#f2f4f7;color:#344054;border:1px solid var(--line)}
+#preview{display:none;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;margin-top:12px}
 #canvas{display:none}
-footer{text-align:center;color:#667085;font-size:11px;padding:4px 16px 22px}
-@media(max-width:540px){
- main{padding:10px}.photo-grid{grid-template-columns:1.08fr .92fr;gap:6px}
- .left-slot .slot{min-height:430px}
- .right-stack{gap:6px}.slot{border-width:2px;border-radius:7px;min-height:100px}
- .tag{left:5px;bottom:5px;padding:6px 7px;font-size:10px}
- .slot-actions{padding:5px;gap:4px}.slot-actions button{font-size:11px;padding:7px 3px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:3px 16px 20px}
+@media(max-width:600px){
+ main{padding:9px}
+ .panel{padding:10px;border-radius:14px;margin-bottom:10px}
+ .identity{padding:11px}
+ .identity-time{text-align:left;width:100%;font-size:12px}
+ .photo-grid{grid-template-columns:1fr;gap:12px}
+ .left-slot .slot{height:auto;min-height:0;aspect-ratio:16/9}
+ .right-stack{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;gap:10px}
+ .right-stack>div .slot{aspect-ratio:4/3;min-height:0}
+ .tag{font-size:10px;padding:5px 7px;left:6px;bottom:6px}
+ .slot-actions{padding-top:5px}
+ .camera-btn{width:46px;min-width:46px;height:42px}
+ .delete-btn{min-width:68px;height:42px;min-height:42px}
+ .toolbar{gap:7px}
+ .toolbar button{font-size:13px;padding:10px 8px;min-height:46px}
 }
-
-.camera-btn{display:flex!important;align-items:center;justify-content:center;min-width:48px;min-height:42px;padding:8px!important;background:#c8102e;color:#fff;border:0;border-radius:9px;cursor:pointer;touch-action:manipulation}
-.camera-btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-.slot-actions{display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:6px;background:#fff}
-.slot-actions button{flex:0 0 auto}
-.slot-actions .secondary{min-width:72px}
-
-
-.camera-btn{display:flex!important;align-items:center;justify-content:center;width:52px;min-width:52px;height:44px;padding:8px!important;background:#c8102e;color:#fff;border:0;border-radius:10px;cursor:pointer;touch-action:manipulation}
-.camera-btn svg{display:block;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-.slot-actions{display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:6px;background:#fff}
-.slot-actions button{flex:0 0 auto}
-.slot-actions .secondary{min-width:76px}
-
-
-.identity{border-left:5px solid #c8102e;padding:12px 14px}
-.identity-title{font-weight:850;color:#c8102e;font-size:17px;letter-spacing:.2px}
-.identity-store{font-weight:750;font-size:14px;margin-top:3px}
-.identity-time{font-size:13px;color:#667085;margin-top:3px}
-
+@media(min-width:601px){
+ .photo-grid{min-height:610px}
+ .right-stack>div{display:flex;flex-direction:column}
+ .right-stack .slot{flex:1}
+}
 </style>
 </head>
 <body>
-<header><h1>GRID PHOTO BUKA TOKO</h1><p>Dokumentasi pembukaan toko · 5 foto</p></header>
+<header>
+ <h1>GRID PHOTO BUKA TOKO</h1>
+ <p>Dokumentasi pembukaan toko · 5 foto</p>
+</header>
 <main>
-
-
-<section class="panel identity">
- <div class="identity-title">REPORT BUKA TOKO</div>
- <div class="identity-store">TOKO: MALANGBONG - B378</div>
- <div class="identity-time" id="currentDateTime">Memuat tanggal dan waktu…</div>
-</section>
-<section class="panel">
- <div class="photo-grid">
-  <div class="left-slot"><div class="slot" id="slot0"></div><div class="slot-actions"><button class="camera-btn" data-pick="0" aria-label="Ambil foto" title="Ambil foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="secondary" data-remove="0">Hapus</button></div></div>
-  <div class="right-stack">
-   <div><div class="slot" id="slot1"></div><div class="slot-actions"><button class="camera-btn" data-pick="1" aria-label="Ambil foto" title="Ambil foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="secondary" data-remove="1">Hapus</button></div></div>
-   <div><div class="slot" id="slot2"></div><div class="slot-actions"><button class="camera-btn" data-pick="2" aria-label="Ambil foto" title="Ambil foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="secondary" data-remove="2">Hapus</button></div></div>
-   <div><div class="slot" id="slot3"></div><div class="slot-actions"><button class="camera-btn" data-pick="3" aria-label="Ambil foto" title="Ambil foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="secondary" data-remove="3">Hapus</button></div></div>
-   <div><div class="slot" id="slot4"></div><div class="slot-actions"><button class="camera-btn" data-pick="4" aria-label="Ambil foto" title="Ambil foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="secondary" data-remove="4">Hapus</button></div></div>
+ <section class="panel identity">
+  <div>
+   <div class="identity-title">REPORT BUKA TOKO</div>
+   <div class="identity-store">MALANGBONG · B378</div>
   </div>
- </div>
-</section>
-<section class="panel">
- <div class="toolbar">
-  <button id="make" disabled>Buat Hasil Grid</button>
-  <button id="reset" class="secondary">Reset Semua Foto</button>
- </div>
- <canvas id="canvas" width="1600" height="1600"></canvas>
- <img id="preview" alt="Pratinjau hasil Grid Photo Buka Toko">
- <div class="toolbar" style="margin-top:9px">
-  <button id="download" disabled>Unduh PNG</button>
-  <button id="share" class="secondary" disabled>Bagikan</button>
- </div>
-</section>
+  <div class="identity-time" id="currentDateTime">Memuat tanggal dan waktu…</div>
+ </section>
+
+ <section class="panel">
+  <div class="progress-row"><span>Dokumentasi foto</span><strong id="count">0 dari 5 foto</strong></div>
+  <div class="progress"><div class="bar" id="bar"></div></div>
+ </section>
+
+ <section class="panel">
+  <div class="photo-grid">
+   <div class="photo-card left-slot">
+    <div class="slot" id="slot0"></div>
+    <div class="slot-actions">
+     <button class="camera-btn" data-pick="0" aria-label="Ambil foto tampak depan" title="Ambil foto">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>
+     </button>
+     <button class="delete-btn" data-remove="0">Hapus</button>
+    </div>
+   </div>
+   <div class="right-stack">
+    <div class="photo-card"><div class="slot" id="slot1"></div><div class="slot-actions"><button class="camera-btn" data-pick="1" aria-label="Ambil foto absen 1" title="Ambil foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="delete-btn" data-remove="1">Hapus</button></div></div>
+    <div class="photo-card"><div class="slot" id="slot2"></div><div class="slot-actions"><button class="camera-btn" data-pick="2" aria-label="Ambil foto absen 2" title="Ambil foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="delete-btn" data-remove="2">Hapus</button></div></div>
+    <div class="photo-card"><div class="slot" id="slot3"></div><div class="slot-actions"><button class="camera-btn" data-pick="3" aria-label="Ambil foto POS kasir 1" title="Ambil foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="delete-btn" data-remove="3">Hapus</button></div></div>
+    <div class="photo-card"><div class="slot" id="slot4"></div><div class="slot-actions"><button class="camera-btn" data-pick="4" aria-label="Ambil foto POS kasir 2" title="Ambil foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="delete-btn" data-remove="4">Hapus</button></div></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="panel">
+  <div class="toolbar">
+   <button class="primary" id="make" disabled>Buat Hasil Grid</button>
+   <button class="secondary" id="reset">Reset Foto</button>
+  </div>
+  <canvas id="canvas" width="1600" height="1600"></canvas>
+  <img id="preview" alt="Pratinjau hasil Grid Photo Buka Toko">
+  <div class="toolbar" style="margin-top:9px">
+   <button class="primary" id="download" disabled>Unduh PNG</button>
+   <button class="secondary" id="share" disabled>Bagikan</button>
+  </div>
+ </section>
 </main>
-<footer>Grid Photo Buka Toko · Dapat dipasang sebagai aplikasi PWA</footer>
+<footer>Grid Photo Buka Toko · Aplikasi PWA</footer>
+
 <script>
+'use strict';
 const labels=['Tampak Depan Toko','Tampilan Absen (1)','Tampilan Absen (2)','POS Kasir (1)','POS Kasir (2)'];
 const photos=Array(5).fill(null);
 const $=id=>document.getElementById(id);
-function nowLocal(){
- const d=new Date();
+let clockOffset=0;
+
+function getNow(){return new Date(Date.now()+clockOffset)}
+function dateTimeText(){
+ const d=getNow();
  const date=new Intl.DateTimeFormat('id-ID',{day:'2-digit',month:'long',year:'numeric',timeZone:'Asia/Jakarta'}).format(d);
  const time=new Intl.DateTimeFormat('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:'Asia/Jakarta'}).format(d);
- return {date,time,full:date+' · '+time+' WIB'};
+ return date+' · '+time+' WIB';
 }
-function updateClock(){const el=$('currentDateTime');if(el)el.textContent=nowLocal().full;}
-updateClock();setInterval(updateClock,1000);
-function dateLabel(){return nowLocal().full}
+function updateClock(){const el=$('currentDateTime');if(el)el.textContent=dateTimeText()}
+async function syncClock(){
+ try{
+  const response=await fetch('./?clock='+Date.now(),{method:'HEAD',cache:'no-store'});
+  const serverDate=response.headers.get('Date');
+  if(serverDate){clockOffset=Date.parse(serverDate)-Date.now();updateClock()}
+ }catch(e){/* Offline: use device clock */}
+}
+updateClock();syncClock();setInterval(updateClock,1000);setInterval(syncClock,300000);
+
 function render(){
  labels.forEach((label,i)=>{
-  const slot=$('slot'+i);slot.innerHTML='';
+  const slot=$('slot'+i);slot.replaceChildren();
   if(photos[i]){
    const img=document.createElement('img');img.className='photo';img.src=photos[i].url;img.alt=label;slot.append(img);
   }else{
-   const ph=document.createElement('div');ph.className='placeholder';ph.innerHTML='<div class="cam">＋</div><b>Tambah Foto</b><span style="font-size:11px">'+label+'</span>';slot.append(ph);
+   const ph=document.createElement('div');ph.className='placeholder';
+   ph.innerHTML='<div class="plus">＋</div><b>Tambah Foto</b>';
+   slot.append(ph);
   }
   const tag=document.createElement('div');tag.className='tag';tag.textContent=label;slot.append(tag);
  });
- const n=photos.filter(Boolean).length;$('count').textContent=n+' dari 5 foto sudah diisi';$('bar').style.width=(n/5*100)+'%';$('make').disabled=n!==5;
+ const n=photos.filter(Boolean).length;
+ $('count').textContent=n+' dari 5 foto';
+ $('bar').style.width=(n/5*100)+'%';
+ $('make').disabled=n!==5;
 }
 function pick(i){
- const input=document.createElement('input');input.type='file';input.accept='image/*';input.setAttribute('capture','environment');
- input.onchange=()=>{const f=input.files&&input.files[0];if(!f)return;const url=URL.createObjectURL(f);const img=new Image();img.onload=()=>{if(photos[i])URL.revokeObjectURL(photos[i].url);photos[i]={url,img};render()};img.src=url};
+ const input=document.createElement('input');
+ input.type='file';input.accept='image/*';input.setAttribute('capture','environment');
+ input.onchange=()=>{
+  const file=input.files&&input.files[0];if(!file)return;
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{if(photos[i])URL.revokeObjectURL(photos[i].url);photos[i]={url,img};render()};
+  img.onerror=()=>{URL.revokeObjectURL(url);alert('Foto tidak dapat dibuka. Coba pilih foto lain.')};
+  img.src=url;
+ };
  input.click();
 }
-document.addEventListener('click',event=>{const b=event.target.closest('button[data-pick]');if(b){event.preventDefault();event.stopPropagation();pick(Number(b.dataset.pick));}});
-document.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.remove);if(photos[i])URL.revokeObjectURL(photos[i].url);photos[i]=null;render()}));
+document.addEventListener('click',event=>{
+ const camera=event.target.closest('button[data-pick]');
+ if(camera){event.preventDefault();pick(Number(camera.dataset.pick));return}
+ const remove=event.target.closest('button[data-remove]');
+ if(remove){event.preventDefault();const i=Number(remove.dataset.remove);if(photos[i])URL.revokeObjectURL(photos[i].url);photos[i]=null;render()}
+});
+
 function cropDraw(ctx,img,x,y,w,h){
- const s=Math.max(w/img.width,h/img.height),sw=w/s,sh=h/s,sx=(img.width-sw)/2,sy=(img.height-sh)/2;
+ const scale=Math.max(w/img.width,h/img.height),sw=w/scale,sh=h/scale,sx=(img.width-sw)/2,sy=(img.height-sh)/2;
  ctx.drawImage(img,sx,sy,sw,sh,x,y,w,h);
 }
 function roundedRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
 function makeGrid(){
  const c=$('canvas'),ctx=c.getContext('2d');c.width=1600;c.height=1600;
  ctx.fillStyle='#fff';ctx.fillRect(0,0,1600,1600);
- // Header
  ctx.fillStyle='#c8102e';ctx.fillRect(0,0,1600,125);ctx.fillStyle='#ffdf00';ctx.fillRect(0,119,1600,7);
- ctx.fillStyle='#fff';ctx.font='bold 58px Arial';ctx.fillText('GRID PHOTO BUKA TOKO',55,82);
- // Store identity strip
+ ctx.fillStyle='#fff';ctx.font='bold 58px Arial';ctx.fillText('REPORT BUKA TOKO',55,82);
  ctx.fillStyle='#202124';ctx.font='bold 31px Arial';ctx.fillText('TOKO  :  MALANGBONG - B378',55,170);
- ctx.font='bold 25px Arial';ctx.fillText('TANGGAL/JAM  :  '+dateLabel(),55,213);
+ ctx.font='bold 25px Arial';ctx.fillText('TANGGAL/JAM  :  '+dateTimeText(),55,213);
  ctx.strokeStyle='#ffdf00';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(45,235);ctx.lineTo(1555,235);ctx.stroke();
  const boxes=[
   {x:35,y:260,w:875,h:1290},
@@ -159,26 +206,54 @@ function makeGrid(){
  ];
  boxes.forEach((b,i)=>{
   ctx.save();ctx.lineWidth=10;ctx.strokeStyle='#c8102e';roundedRect(ctx,b.x,b.y,b.w,b.h,18);ctx.clip();
-  cropDraw(ctx,photos[i].img,b.x+5,b.y+5,b.w-10,b.h-10);
-  ctx.restore();
+  cropDraw(ctx,photos[i].img,b.x+5,b.y+5,b.w-10,b.h-10);ctx.restore();
   ctx.save();ctx.lineWidth=10;ctx.strokeStyle='#c8102e';roundedRect(ctx,b.x,b.y,b.w,b.h,18);ctx.stroke();ctx.restore();
-  const fs=i===0?34:29, pad=18, text=labels[i];
-  ctx.font='bold '+fs+'px Arial';const tw=ctx.measureText(text).width;
-  const tagW=Math.min(b.w-30,tw+pad*2+22),tagH=62,tx=b.x+18,ty=b.y+b.h-tagH-18;
+  const fs=i===0?34:29,pad=18,text=labels[i];ctx.font='bold '+fs+'px Arial';
+  const tagW=Math.min(b.w-30,ctx.measureText(text).width+pad*2+22),tagH=62,tx=b.x+18,ty=b.y+b.h-tagH-18;
   ctx.fillStyle='#c8102e';roundedRect(ctx,tx,ty,tagW,tagH,13);ctx.fill();
   ctx.fillStyle='#ffdf00';ctx.fillRect(tx,ty,9,tagH);
   ctx.fillStyle='#fff';ctx.fillText(text,tx+pad+8,ty+41);
  });
- // footer accent
  ctx.fillStyle='#c8102e';ctx.fillRect(0,1560,1600,40);ctx.fillStyle='#ffdf00';ctx.fillRect(0,1552,1600,8);
- $('preview').src=c.toDataURL('image/png');$('preview').style.display='block';$('download').disabled=false;$('share').disabled=false;
+ $('preview').src=c.toDataURL('image/png');$('preview').style.display='block';
+ $('download').disabled=false;$('share').disabled=false;
 }
 $('make').addEventListener('click',makeGrid);
-$('reset').addEventListener('click',()=>{if(confirm('Hapus semua foto yang sudah dipilih?')){photos.forEach(p=>p&&URL.revokeObjectURL(p.url));photos.fill(null);$('preview').style.display='none';$('download').disabled=true;$('share').disabled=true;render()}});
-$('download').addEventListener('click',()=>{const a=document.createElement('a');a.download='Report-Buka-Toko.png';a.href=$('canvas').toDataURL('image/png');a.click()});
-$('share').addEventListener('click',async()=>{const blob=await new Promise(r=>$('canvas').toBlob(r,'image/png'));const file=new File([blob],'Report-Buka-Toko.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Report Buka Toko'})}catch(e){}}else{alert('Browser belum mendukung berbagi file. Unduh PNG lalu kirim melalui WhatsApp.')}});
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+$('reset').addEventListener('click',()=>{
+ if(confirm('Hapus semua foto yang sudah dipilih?')){
+  photos.forEach(p=>p&&URL.revokeObjectURL(p.url));photos.fill(null);
+  $('preview').style.display='none';$('download').disabled=true;$('share').disabled=true;render();
+ }
+});
+$('download').addEventListener('click',()=>{
+ const a=document.createElement('a');a.download='Report-Buka-Toko.png';a.href=$('canvas').toDataURL('image/png');a.click();
+});
+$('share').addEventListener('click',async()=>{
+ const blob=await new Promise(resolve=>$('canvas').toBlob(resolve,'image/png'));
+ const file=new File([blob],'Report-Buka-Toko.png',{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){
+  try{await navigator.share({files:[file],title:'Report Buka Toko'})}catch(e){}
+ }else{alert('Browser belum mendukung berbagi file. Unduh PNG lalu kirim melalui WhatsApp.')}
+});
 render();
+
+// Update PWA immediately when a new service worker is published.
+if('serviceWorker' in navigator){
+ let refreshing=false;
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  if(!refreshing){refreshing=true;window.location.reload()}
+ });
+ window.addEventListener('load',async()=>{
+  try{
+   const registration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+   await registration.update();
+   setInterval(()=>registration.update().catch(()=>{}),60000);
+   document.addEventListener('visibilitychange',()=>{
+    if(document.visibilityState==='visible')registration.update().catch(()=>{});
+   });
+  }catch(e){console.warn('PWA service worker:',e)}
+ });
+}
 </script>
 </body>
 </html>
