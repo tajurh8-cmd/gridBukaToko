@@ -53,28 +53,39 @@ footer{text-align:center;color:#667085;font-size:11px;padding:4px 16px 22px}
 .slot-actions button{flex:0 0 auto}
 .slot-actions .secondary{min-width:72px}
 
+
+.camera-btn{display:flex!important;align-items:center;justify-content:center;width:52px;min-width:52px;height:44px;padding:8px!important;background:#c8102e;color:#fff;border:0;border-radius:10px;cursor:pointer;touch-action:manipulation}
+.camera-btn svg{display:block;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.slot-actions{display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:6px;background:#fff}
+.slot-actions button{flex:0 0 auto}
+.slot-actions .secondary{min-width:76px}
+
+
+.identity{border-left:5px solid #c8102e;padding:12px 14px}
+.identity-title{font-weight:850;color:#c8102e;font-size:17px;letter-spacing:.2px}
+.identity-store{font-weight:750;font-size:14px;margin-top:3px}
+.identity-time{font-size:13px;color:#667085;margin-top:3px}
+
 </style>
 </head>
 <body>
 <header><h1>GRID PHOTO BUKA TOKO</h1><p>Dokumentasi pembukaan toko · 5 foto</p></header>
 <main>
-<section class="panel">
- <div class="fields">
-  <div class="field"><label for="store">NAMA TOKO</label><input id="store" placeholder="Contoh: Malangbong"></div>
-  <div class="field"><label for="code">KODE TOKO</label><input id="code" placeholder="Contoh: B738"></div>
-  <div class="field full"><label for="date">TANGGAL DOKUMENTASI</label><input id="date" type="date"></div>
- </div>
- <div class="progress"><div class="bar" id="bar"></div></div>
- <div class="hint" id="count">0 dari 5 foto sudah diisi</div>
+
+
+<section class="panel identity">
+ <div class="identity-title">REPORT BUKA TOKO</div>
+ <div class="identity-store">TOKO: MALANGBONG - B378</div>
+ <div class="identity-time" id="currentDateTime">Memuat tanggal dan waktu…</div>
 </section>
 <section class="panel">
  <div class="photo-grid">
-  <div class="left-slot"><div class="slot" id="slot0"></div><div class="slot-actions"><button class="camera-btn" data-pick="0" aria-label="Ambil atau pilih foto" title="Ambil atau pilih foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="secondary" data-remove="0">Hapus</button></div></div>
+  <div class="left-slot"><div class="slot" id="slot0"></div><div class="slot-actions"><button class="camera-btn" data-pick="0" aria-label="Ambil foto" title="Ambil foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="secondary" data-remove="0">Hapus</button></div></div>
   <div class="right-stack">
-   <div><div class="slot" id="slot1"></div><div class="slot-actions"><button class="camera-btn" data-pick="1" aria-label="Ambil atau pilih foto" title="Ambil atau pilih foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="secondary" data-remove="1">Hapus</button></div></div>
-   <div><div class="slot" id="slot2"></div><div class="slot-actions"><button class="camera-btn" data-pick="2" aria-label="Ambil atau pilih foto" title="Ambil atau pilih foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="secondary" data-remove="2">Hapus</button></div></div>
-   <div><div class="slot" id="slot3"></div><div class="slot-actions"><button class="camera-btn" data-pick="3" aria-label="Ambil atau pilih foto" title="Ambil atau pilih foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="secondary" data-remove="3">Hapus</button></div></div>
-   <div><div class="slot" id="slot4"></div><div class="slot-actions"><button class="camera-btn" data-pick="4" aria-label="Ambil atau pilih foto" title="Ambil atau pilih foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="secondary" data-remove="4">Hapus</button></div></div>
+   <div><div class="slot" id="slot1"></div><div class="slot-actions"><button class="camera-btn" data-pick="1" aria-label="Ambil foto" title="Ambil foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="secondary" data-remove="1">Hapus</button></div></div>
+   <div><div class="slot" id="slot2"></div><div class="slot-actions"><button class="camera-btn" data-pick="2" aria-label="Ambil foto" title="Ambil foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="secondary" data-remove="2">Hapus</button></div></div>
+   <div><div class="slot" id="slot3"></div><div class="slot-actions"><button class="camera-btn" data-pick="3" aria-label="Ambil foto" title="Ambil foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="secondary" data-remove="3">Hapus</button></div></div>
+   <div><div class="slot" id="slot4"></div><div class="slot-actions"><button class="camera-btn" data-pick="4" aria-label="Ambil foto" title="Ambil foto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg></button><button class="secondary" data-remove="4">Hapus</button></div></div>
   </div>
  </div>
 </section>
@@ -96,8 +107,15 @@ footer{text-align:center;color:#667085;font-size:11px;padding:4px 16px 22px}
 const labels=['Tampak Depan Toko','Tampilan Absen (1)','Tampilan Absen (2)','POS Kasir (1)','POS Kasir (2)'];
 const photos=Array(5).fill(null);
 const $=id=>document.getElementById(id);
-$('date').value=new Date().toISOString().slice(0,10);
-function dateLabel(v){if(!v)return '—';const [y,m,d]=v.split('-');return `${d}-${m}-${y.slice(2)}`}
+function nowLocal(){
+ const d=new Date();
+ const date=new Intl.DateTimeFormat('id-ID',{day:'2-digit',month:'long',year:'numeric',timeZone:'Asia/Jakarta'}).format(d);
+ const time=new Intl.DateTimeFormat('id-ID',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:'Asia/Jakarta'}).format(d);
+ return {date,time,full:date+' · '+time+' WIB'};
+}
+function updateClock(){const el=$('currentDateTime');if(el)el.textContent=nowLocal().full;}
+updateClock();setInterval(updateClock,1000);
+function dateLabel(){return nowLocal().full}
 function render(){
  labels.forEach((label,i)=>{
   const slot=$('slot'+i);slot.innerHTML='';
@@ -129,15 +147,15 @@ function makeGrid(){
  ctx.fillStyle='#c8102e';ctx.fillRect(0,0,1600,125);ctx.fillStyle='#ffdf00';ctx.fillRect(0,119,1600,7);
  ctx.fillStyle='#fff';ctx.font='bold 58px Arial';ctx.fillText('GRID PHOTO BUKA TOKO',55,82);
  // Store identity strip
- ctx.fillStyle='#202124';ctx.font='bold 31px Arial';ctx.fillText('TOKO  :  '+($('store').value.trim()||'—')+'  -  '+($('code').value.trim()||'—'),55,183);
- ctx.font='bold 27px Arial';ctx.fillText('TANGGAL  :  '+dateLabel($('date').value),900,183);
- ctx.strokeStyle='#ffdf00';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(45,205);ctx.lineTo(1555,205);ctx.stroke();
+ ctx.fillStyle='#202124';ctx.font='bold 31px Arial';ctx.fillText('TOKO  :  MALANGBONG - B378',55,170);
+ ctx.font='bold 25px Arial';ctx.fillText('TANGGAL/JAM  :  '+dateLabel(),55,213);
+ ctx.strokeStyle='#ffdf00';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(45,235);ctx.lineTo(1555,235);ctx.stroke();
  const boxes=[
-  {x:35,y:235,w:875,h:1300},
-  {x:930,y:235,w:635,h:300},
-  {x:930,y:555,w:635,h:300},
-  {x:930,y:875,w:635,h:300},
-  {x:930,y:1195,w:635,h:340}
+  {x:35,y:260,w:875,h:1290},
+  {x:930,y:260,w:635,h:300},
+  {x:930,y:580,w:635,h:300},
+  {x:930,y:900,w:635,h:300},
+  {x:930,y:1220,w:635,h:330}
  ];
  boxes.forEach((b,i)=>{
   ctx.save();ctx.lineWidth=10;ctx.strokeStyle='#c8102e';roundedRect(ctx,b.x,b.y,b.w,b.h,18);ctx.clip();
